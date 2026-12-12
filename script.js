@@ -32,6 +32,8 @@ sections.forEach(sec=>{
  a.addEventListener('click',()=>{d.open=true;if(location.hash===a.hash)d.scrollIntoView({block:'start'})});panel.append(a);
  });
  group.append(panel);menu.append(group);
+ group.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&window.innerWidth>1450)group.open=true});
+ group.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&window.innerWidth>1450)group.open=false});
  group.addEventListener('toggle',()=>{if(group.open)menu.querySelectorAll('details').forEach(other=>{if(other!==group)other.open=false})});
 });
 const shopping=document.createElement('a');shopping.href='#einkaufslisten';shopping.textContent='Einkaufslisten';menu.append(shopping);
