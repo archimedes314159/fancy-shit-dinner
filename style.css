@@ -36,3 +36,5 @@ body.detail header{padding-top:76px}
 details.recipe{scroll-margin-top:80px}
 @media(max-width:1450px){.nav-toggle{display:block}.nav-items{display:none;position:absolute;top:100%;right:0;width:min(380px,100vw);max-height:calc(100dvh - 62px);overflow:auto;background:#222;padding:12px;font-size:1rem}.menu-open .nav-items{display:block}.site-nav .nav-items>a{display:block}.nav-dropdown{position:static;width:auto;max-width:none;max-height:none;box-shadow:none;padding-left:15px;background:#303030}}
 @media print{.site-nav{display:none}}
+
+.hero-goat{transform:rotate(-7deg);filter:drop-shadow(0 3px 4px #0005);width:clamp(80px,12vw,145px)}
