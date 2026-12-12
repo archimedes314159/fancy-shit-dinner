@@ -38,3 +38,11 @@ details.recipe{scroll-margin-top:80px}
 @media print{.site-nav{display:none}}
 
 .hero-goat{transform:rotate(-7deg);filter:drop-shadow(0 3px 4px #0005);width:clamp(80px,12vw,145px)}
+
+/* Unified title and emblem below fixed navigation */
+body:not(.detail) header{padding-top:142px;padding-bottom:80px}
+header .header-inner{width:100%;max-width:1200px}
+header h1.hero-title{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);margin:0;font-size:clamp(1.65rem,6.1vw,5.5rem);transform:rotate(-3deg)}
+.hero-title .hero-goat{flex:0 0 auto;width:1.55em;margin:0;transform:rotate(7deg);filter:drop-shadow(2px 3px 0 #e94e9b) drop-shadow(2px 3px 0 #a92768) drop-shadow(0 5px 8px #0006)}
+@media(max-width:520px){body:not(.detail) header{padding-top:110px;padding-bottom:48px}header h1.hero-title{font-size:clamp(1.15rem,5.4vw,1.8rem);gap:6px}.hero-title .hero-goat{width:1.65em}}
+body.detail header h1.hero-title{display:none}
