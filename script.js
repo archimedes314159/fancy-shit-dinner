@@ -1,7 +1,7 @@
 (async function(){
 async function load(path){const r=await fetch(path, { cache: 'no-cache' });if(!r.ok)throw Error(path);return r.text()}
 const nav=document.createElement('nav');nav.className='site-nav';nav.setAttribute('aria-label','Rezeptnavigation');
-nav.innerHTML='<a class="nav-brand" href="#start"><img src="logo.svg" alt="">Fancy-Shit-Dinner</a><button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menü öffnen">☰</button><div class="nav-items"><a href="#start">Startseite</a></div>';
+nav.innerHTML='<a class="nav-brand" href="#start"><img src="logo-hero.svg" alt="">Fancy-Shit-Dinner</a><button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menü öffnen">☰</button><div class="nav-items"><a href="#start">Startseite</a></div>';
 document.body.prepend(nav);
 const menu=nav.querySelector('.nav-items'),toggle=nav.querySelector('.nav-toggle');
 toggle.onclick=()=>{const open=nav.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open))};
