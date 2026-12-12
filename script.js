@@ -1,5 +1,17 @@
 (async function(){
 async function load(path){const r=await fetch(path, { cache: 'no-cache' });if(!r.ok)throw Error(path);return r.text()}
+const nav=document.createElement('nav');nav.className='site-nav';nav.setAttribute('aria-label','Rezeptnavigation');
+nav.innerHTML='<a class="nav-brand" href="#start"><img src="favicon.png" alt="">Fancy-Shit-Dinner</a><button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menü öffnen">☰</button><div class="nav-items"><a href="#start">Startseite</a></div>';
+document.body.prepend(nav);
+const menu=nav.querySelector('.nav-items'),toggle=nav.querySelector('.nav-toggle');
+toggle.onclick=()=>{const open=nav.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open))};
+function navState(){nav.classList.toggle('solid',window.scrollY>20||document.body.classList.contains('detail'))}
+window.addEventListener('scroll',navState,{passive:true});
+function closeMenus(){nav.querySelectorAll('details').forEach(d=>d.open=false);nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{if(!nav.contains(e.target))closeMenus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenus()});
+window.addEventListener('hashchange',()=>requestAnimationFrame(navState));navState();
 await Promise.all(Array.from(document.querySelectorAll('[data-recipe-file]')).map(async el=>{try{el.outerHTML=await load(el.dataset.recipeFile)}catch(e){el.textContent='Rezept konnte nicht geladen werden: '+el.dataset.recipeFile}}));
 try{const r=await fetch('rezepte/alt/manifest.json', { cache: 'no-cache' });if(r.ok){const list=await r.json();const results=await Promise.all(list.map(async item=>{try{return [item,await load(item.path)]}catch(e){return [item,null]}}));for(const [item,html] of results){const sec=document.getElementById(item.category);if(sec&&html)sec.insertAdjacentHTML('beforeend',html);}}}catch(e){console.warn('Altimport',e)}
 (function(){function route(){var id=decodeURIComponent(location.hash.slice(1));var target=document.getElementById(id);var recipe=target&&target.matches('details.recipe')?target:null;if(recipe){recipe.open=true;target=recipe.closest('main>section')}var detail=target&&target.tagName==='SECTION';document.body.classList.toggle('detail',!!detail);document.querySelectorAll('main>section').forEach(function(el){el.classList.toggle('active',detail&&el===target)});if(recipe){recipe.scrollIntoView({block:'start'})}else{window.scrollTo(0,0)}}window.addEventListener('hashchange',route);route()})();
@@ -8,6 +20,22 @@ try{const r=await fetch('rezepte/alt/manifest.json', { cache: 'no-cache' });if(r
 (function(){
 var grid=document.querySelector('#home .tile-grid');if(!grid)return;
 var sections=Array.from(document.querySelectorAll('main>section[id^="k"]'));
+var labels={k0:'Pasten & Soßen',k1:'Suppen',k2:'Teige',k3:'Salate & Beilagen',k5:'Pasta & Sugo',k6:'Vegetarisches',k7:'Indisch & Ostasiatisch',k8:'Hauptspeisen',k9:'Nachspeisen'};
+sections.forEach(sec=>{
+ const group=document.createElement('details');group.className='nav-group';
+ const title=document.createElement('summary');title.textContent=labels[sec.id]||sec.querySelector('h2').textContent;group.append(title);
+ const panel=document.createElement('div');panel.className='nav-dropdown';
+ const all=document.createElement('a');all.href='#'+sec.id;all.textContent='Alle Rezepte';panel.append(all);
+ sec.querySelectorAll('details.recipe').forEach((d,i)=>{
+ if(!d.id)d.id=sec.id+'-rezept-'+(i+1);
+ const a=document.createElement('a');a.href='#'+d.id;a.textContent=d.querySelector('summary').textContent.replace(/\s*·?\s*(?:Testrezept|Rezept) öffnen\s*/gi,'').trim();
+ a.addEventListener('click',()=>{d.open=true;if(location.hash===a.hash)d.scrollIntoView({block:'start'})});panel.append(a);
+ });
+ group.append(panel);menu.append(group);
+ group.addEventListener('toggle',()=>{if(group.open)menu.querySelectorAll('details').forEach(other=>{if(other!==group)other.open=false})});
+});
+const shopping=document.createElement('a');shopping.href='#einkaufslisten';shopping.textContent='Einkaufslisten';menu.append(shopping);
+window.dispatchEvent(new Event('hashchange'));navState();
 var photos={k0:'saucen.jpg',k1:'suppen.jpg',k2:'teige.jpg',k3:'beilagen.jpg',k5:'pasta.jpg',k6:'vegetarisch.jpg',k7:'asiatisch.jpg',k8:'hauptspeisen.jpg'};
 grid.innerHTML='';
 sections.forEach(function(sec){
