@@ -47,7 +47,7 @@ header h1.hero-title{display:flex;align-items:center;justify-content:center;gap:
 @media(max-width:520px){body:not(.detail) header{padding-top:110px;padding-bottom:48px}header h1.hero-title{font-size:clamp(1.15rem,5.4vw,1.8rem);gap:6px}.hero-title .hero-goat{width:1.65em}}
 body.detail header h1.hero-title{display:none}
 
-body:not(.detail) header .header-inner{transform:translateY(10px)}
+body:not(.detail) header .header-inner{transform:translateY(-10px)}
 header h1.hero-title{flex-direction:row;flex-wrap:nowrap}
 header h1.hero-title span{white-space:nowrap}
 .site-nav .nav-brand img{background:#000;border-radius:4px;padding:2px;box-sizing:border-box}
