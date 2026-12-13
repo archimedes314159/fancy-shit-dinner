@@ -10,7 +10,7 @@ Statische Homepage: index.html für Struktur und Einkaufslisten, style.css für 
 
 ## Design
 - Name exakt Fancy-Shit-Dinner, mit Bindestrichen.
-- Nunito als allgemeine Schrift (Google Fonts).
+- Nunito als allgemeine Schrift, lokal aus fonts/ eingebunden (variable TTF-Dateien normal und kursiv, OFL.txt); keine externe Google-Fonts-Verbindung.
 - Titelbild titelbild.webp mit klassischem Gericht; verspielter Kontrast durch leicht gedrehte Überschrift mit pinkem Schatten (CSS playful-hero).
 - Überraschte Comic-Ziege mit großen Augen: favicon.png als Favicon und im Titelbildbereich.
 - Keine zusätzlichen Titelbildtexte und keine Einleitung „Was möchtest du kochen?“.
