@@ -27,3 +27,6 @@ Bei Chatwechsel genügt als Einstieg die Nennung der Kochhomepage oder Fancy-Shi
 
 ## Navigation
 Fixierte Navigationsleiste mit Ziege und dynamischen Rezept-Dropdowns aus den geladenen Kategorien. Transparent am Seitenanfang, anthrazit beim Scrollen und auf Detailseiten. Unter 1451 px kompaktes Menü; Browserprüfung steht aus.
+
+## Datenschutz und Sichtbarkeit
+Die Homepage soll öffentlich per Direktlink erreichbar sein, aber nicht in Suchmaschinen erscheinen. index.html enthält robots noindex, nofollow, noarchive. Crawling nicht per robots.txt sperren, damit Suchmaschinen noindex lesen können. Kein Zugriffsschutz. Impressum und Datenschutz noch offen; keine E-Mail-Adresse ohne Freigabe veröffentlichen.
