@@ -30,3 +30,6 @@ Fixierte Navigationsleiste mit Ziege und dynamischen Rezept-Dropdowns aus den ge
 
 ## Datenschutz und Sichtbarkeit
 Die Homepage soll öffentlich per Direktlink erreichbar sein, aber nicht in Suchmaschinen erscheinen. index.html enthält robots noindex, nofollow, noarchive. Crawling nicht per robots.txt sperren, damit Suchmaschinen noindex lesen können. Kein Zugriffsschutz. Impressum und Datenschutzerklärung als separate HTML-Seiten mit noindex und Footerlinks eingebunden. Freigegebene Kontaktadresse im Impressum. Keine Cookies oder Tracking im geprüften Website-Code; bei neuen Funktionen Datenschutz prüfen. Live-Browserprüfung und rechtliche Detailprüfung des Hostingverhältnisses stehen aus.
+
+## Rezeptverweise
+Wenn ein Rezept auf eine andere vorhandene Rezeptur verweist, diese direkt mit einem stabilen Rezeptanker verlinken. Keine Zutaten oder Alternativen allein zum Zweck der Verlinkung hinzufügen.
