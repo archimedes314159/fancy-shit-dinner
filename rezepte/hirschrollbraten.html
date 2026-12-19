@@ -2,7 +2,7 @@
   <summary>Hirschrollbraten mit Pilz-Semmel-Füllung · Testrezept öffnen</summary>
   <article>
     <button type="button" class="recipe-pdf-button" onclick="document.body.classList.add('print-hirschrollbraten'); window.addEventListener('afterprint', () => document.body.classList.remove('print-hirschrollbraten'), {once:true}); window.print();">Rezept als PDF drucken</button>
-    <h2>Hirschrollbraten mit Pilz-Semmel-Füllung und Portwein-Wildsauce</h2>
+    <div class="recipe-heading-with-logo"><h2>Hirschrollbraten mit Pilz-Semmel-Füllung und Portwein-Wildsauce</h2><img src="logo.svg" alt="Fancy-Shit-Dinner-Logo" class="recipe-heading-logo"></div>
     <p class="sub">Weihnachten 2026 · Testrezept, noch nicht erprobt · 15 Personen · 2 Rollbraten aus 3,5 kg Hirschschulter · glutenfrei</p>
     <h3>Fleisch &amp; Marinade</h3>
     <ul data-check>
@@ -82,4 +82,11 @@
  body.print-hirschrollbraten #hirschrollbraten .note{background:#f2f2f2!important}
  @page{size:A4;margin:15mm}
 }
+</style>
+
+<style>
+#hirschrollbraten .recipe-heading-with-logo{display:flex;align-items:center;justify-content:space-between;gap:18px}
+#hirschrollbraten .recipe-heading-logo{width:76px;height:76px;object-fit:contain;flex-shrink:0}
+@media(max-width:520px){#hirschrollbraten .recipe-heading-logo{width:54px;height:54px}}
+@media print{body.print-hirschrollbraten #hirschrollbraten .recipe-heading-with-logo{display:flex!important;align-items:center;justify-content:space-between;break-inside:avoid}body.print-hirschrollbraten #hirschrollbraten .recipe-heading-logo{display:block!important;width:22mm;height:22mm;object-fit:contain}}
 </style>
