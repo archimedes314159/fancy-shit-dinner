@@ -1,8 +1,7 @@
 <details class="recipe" id="hirschrollbraten">
   <summary>Hirschrollbraten mit Pilz-Semmel-Füllung · Testrezept öffnen</summary>
   <article>
-    <button type="button" class="recipe-pdf-button" onclick="document.body.classList.add('print-hirschrollbraten'); window.addEventListener('afterprint', () => document.body.classList.remove('print-hirschrollbraten'), {once:true}); window.print();">Rezept als PDF drucken</button>
-    <div class="recipe-heading-with-logo"><h2>Hirschrollbraten mit Pilz-Semmel-Füllung und Portwein-Wildsauce</h2><img src="logo.svg" alt="Fancy-Shit-Dinner-Logo" class="recipe-heading-logo"></div>
+    <h2>Hirschrollbraten mit Pilz-Semmel-Füllung und Portwein-Wildsauce</h2>
     <p class="sub">Weihnachten 2026 · Testrezept, noch nicht erprobt · 15 Personen · 2 Rollbraten aus 3,5 kg Hirschschulter · glutenfrei</p>
     <h3>Fleisch &amp; Marinade</h3>
     <ul data-check>
@@ -62,31 +61,3 @@
     <p class="note"><strong>Testnotizen:</strong> Rezeptur und Kerntemperaturführung sind für diesen Schulterzuschnitt noch nicht praktisch geprüft. Nach Weihnachten Füllungsmenge und -konsistenz, tatsächliche Fondzugabe, Garzeit/Mürbephase sowie endgültige Saucenmenge dokumentieren. Glutenfreiheit der eingesetzten Fertigprodukte prüfen; wegen Haselnussallergie Kreuzkontakte bei Pinienkernen ausschließen.</p>
   </article>
 </details>
-
-<style>
-.recipe-pdf-button{display:inline-block;margin:10px 0 20px;padding:11px 17px;border:1px solid #3c566a;border-radius:6px;background:#3c566a;color:white;font:600 1rem Nunito,sans-serif;cursor:pointer}
-.recipe-pdf-button:hover{background:#283d4d}
-@media print{
- body.print-hirschrollbraten > :not(main){display:none!important}
- body.print-hirschrollbraten main > :not(#k8){display:none!important}
- body.print-hirschrollbraten main{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
- body.print-hirschrollbraten #k8{display:block!important;margin:0!important;padding:0!important;box-shadow:none!important}
- body.print-hirschrollbraten #k8 > :not(#hirschrollbraten){display:none!important}
- body.print-hirschrollbraten #hirschrollbraten{display:block!important;border:0!important;margin:0!important;padding:0!important}
- body.print-hirschrollbraten #hirschrollbraten > summary{display:none!important}
- body.print-hirschrollbraten #hirschrollbraten article h2{display:block!important;font-size:20pt!important}
- body.print-hirschrollbraten #hirschrollbraten article{display:block!important;font-size:10pt;line-height:1.35;color:#000}
- body.print-hirschrollbraten #hirschrollbraten h3{break-after:avoid}
- body.print-hirschrollbraten #hirschrollbraten li{break-inside:avoid}
- body.print-hirschrollbraten .recipe-pdf-button{display:none!important}
- body.print-hirschrollbraten #hirschrollbraten .note{background:#f2f2f2!important}
- @page{size:A4;margin:15mm}
-}
-</style>
-
-<style>
-#hirschrollbraten .recipe-heading-with-logo{display:flex;align-items:center;justify-content:space-between;gap:18px}
-#hirschrollbraten .recipe-heading-logo{width:76px;height:76px;object-fit:contain;flex-shrink:0}
-@media(max-width:520px){#hirschrollbraten .recipe-heading-logo{width:54px;height:54px}}
-@media print{body.print-hirschrollbraten #hirschrollbraten .recipe-heading-with-logo{display:flex!important;align-items:center;justify-content:space-between;break-inside:avoid}body.print-hirschrollbraten #hirschrollbraten .recipe-heading-logo{display:block!important;width:22mm;height:22mm;object-fit:contain}}
-</style>
