@@ -69,9 +69,9 @@ header h1.hero-title span{white-space:nowrap}
 /* Gemeinsames Rezept-PDF-Layout */
 .recipe-pdf-button{display:inline-block;margin:10px 0 20px;padding:11px 17px;border:1px solid #3c566a;border-radius:6px;background:#3c566a;color:white;font:600 1rem Nunito,sans-serif;cursor:pointer}
 .recipe-pdf-button:hover{background:#283d4d}
-.recipe-heading-with-logo{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.recipe-heading-logo{width:76px;height:76px;object-fit:contain;flex-shrink:0}
-@media(max-width:520px){.recipe-heading-logo{width:54px;height:54px}}
+.recipe-heading-with-logo{display:block}
+.recipe-heading-logo{display:none}
+@media screen{.recipe .recipe-heading-logo{display:none!important}}
 @media print{
  body.printing-recipe > :not(main){display:none!important}
  body.printing-recipe main > :not(section:has(.print-target)){display:none!important}
