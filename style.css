@@ -89,5 +89,9 @@ header h1.hero-title span{white-space:nowrap}
  body.printing-recipe .recipe.print-target .note{background:#f2f2f2!important}
  body.printing-recipe .recipe-heading-with-logo{display:flex!important;align-items:center;justify-content:space-between;break-inside:avoid}
  body.printing-recipe .recipe-heading-logo{display:block!important;width:22mm;height:22mm;object-fit:contain}
+ /* No vertical page margin: suppress browser-generated date and URL. */
+ body.printing-recipe{page:recipe-print}
+ body.printing-recipe .recipe.print-target article{padding:15mm 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ @page recipe-print{size:A4;margin:0 15mm}
  @page{size:A4;margin:15mm}
 }
