@@ -65,3 +65,29 @@ body:not(.detail) header .header-inner{transform:translateY(-10px)}
 header h1.hero-title{flex-direction:row;flex-wrap:nowrap}
 header h1.hero-title span{white-space:nowrap}
 .site-nav .nav-brand img{background:#000;border-radius:4px;padding:2px;box-sizing:border-box}
+
+/* Gemeinsames Rezept-PDF-Layout */
+.recipe-pdf-button{display:inline-block;margin:10px 0 20px;padding:11px 17px;border:1px solid #3c566a;border-radius:6px;background:#3c566a;color:white;font:600 1rem Nunito,sans-serif;cursor:pointer}
+.recipe-pdf-button:hover{background:#283d4d}
+.recipe-heading-with-logo{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.recipe-heading-logo{width:76px;height:76px;object-fit:contain;flex-shrink:0}
+@media(max-width:520px){.recipe-heading-logo{width:54px;height:54px}}
+@media print{
+ body.printing-recipe > :not(main){display:none!important}
+ body.printing-recipe main > :not(section:has(.print-target)){display:none!important}
+ body.printing-recipe main{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ body.printing-recipe main > section:has(.print-target){display:block!important;margin:0!important;padding:0!important;box-shadow:none!important;overflow:visible!important}
+ body.printing-recipe main > section:has(.print-target) > :not(:has(.print-target)):not(.print-target){display:none!important}
+ body.printing-recipe .recipe:not(.print-target){display:none!important}
+ body.printing-recipe .recipe.print-target{display:block!important;border:0!important;margin:0!important;padding:0!important}
+ body.printing-recipe .recipe.print-target > summary{display:none!important}
+ body.printing-recipe .recipe.print-target article{display:block!important;font-size:10pt;line-height:1.35;color:#000}
+ body.printing-recipe .recipe.print-target article h2{display:block!important;font-size:20pt!important}
+ body.printing-recipe .recipe.print-target h3{break-after:avoid}
+ body.printing-recipe .recipe.print-target li{break-inside:avoid}
+ body.printing-recipe .recipe-pdf-button{display:none!important}
+ body.printing-recipe .recipe.print-target .note{background:#f2f2f2!important}
+ body.printing-recipe .recipe-heading-with-logo{display:flex!important;align-items:center;justify-content:space-between;break-inside:avoid}
+ body.printing-recipe .recipe-heading-logo{display:block!important;width:22mm;height:22mm;object-fit:contain}
+ @page{size:A4;margin:15mm}
+}
