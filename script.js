@@ -14,6 +14,28 @@ nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenus()});
 window.addEventListener('hashchange',()=>requestAnimationFrame(navState));navState();
 await Promise.all(Array.from(document.querySelectorAll('[data-recipe-file]')).map(async el=>{try{el.outerHTML=await load(el.dataset.recipeFile)}catch(e){el.textContent='Rezept konnte nicht geladen werden: '+el.dataset.recipeFile}}));
 try{const r=await fetch('rezepte/alt/manifest.json', { cache: 'no-cache' });if(r.ok){const list=await r.json();const results=await Promise.all(list.map(async item=>{try{return [item,await load(item.path)]}catch(e){return [item,null]}}));for(const [item,html] of results){const sec=document.getElementById(item.category);if(sec&&html)sec.insertAdjacentHTML('beforeend',html);}}}catch(e){console.warn('Altimport',e)}
+
+/* Einheitliche Druckfunktion für alle geladenen Rezepte. */
+(function(){
+ for(const recipe of document.querySelectorAll('details.recipe')){
+  const article=recipe.querySelector('article');if(!article)continue;
+  const heading=article.querySelector('h2');
+  if(heading){
+   let wrap=heading.closest('.recipe-heading-with-logo');
+   if(!wrap){wrap=document.createElement('div');wrap.className='recipe-heading-with-logo';heading.before(wrap);wrap.append(heading)}
+   if(!wrap.querySelector('.recipe-heading-logo')){const logo=document.createElement('img');logo.src='logo.svg';logo.alt='Fancy-Shit-Dinner-Logo';logo.className='recipe-heading-logo';wrap.append(logo)}
+  }
+  let button=article.querySelector('.recipe-pdf-button');
+  if(!button){button=document.createElement('button');button.type='button';button.className='recipe-pdf-button';button.textContent='Rezept als PDF drucken';article.prepend(button)}
+  button.removeAttribute('onclick');
+  button.addEventListener('click',function(){
+   recipe.open=true;document.body.classList.add('printing-recipe');recipe.classList.add('print-target');
+   const clean=()=>{document.body.classList.remove('printing-recipe');recipe.classList.remove('print-target');window.removeEventListener('afterprint',clean)};
+   window.addEventListener('afterprint',clean);window.print();
+  });
+ }
+})();
+
 (function(){function route(){var id=decodeURIComponent(location.hash.slice(1));var target=document.getElementById(id);var recipe=target&&target.matches('details.recipe')?target:null;if(recipe){recipe.open=true;target=recipe.closest('main>section')}var detail=target&&target.tagName==='SECTION';document.body.classList.toggle('detail',!!detail);document.querySelectorAll('main>section').forEach(function(el){el.classList.toggle('active',detail&&el===target)});if(recipe){recipe.scrollIntoView({block:'start'})}else{window.scrollTo(0,0)}}window.addEventListener('hashchange',route);route()})();
 ;
 
