@@ -87,10 +87,10 @@ header h1.hero-title span{white-space:nowrap}
  body.printing-recipe .recipe.print-target li{break-inside:avoid}
  body.printing-recipe .recipe-pdf-button{display:none!important}
  body.printing-recipe .recipe.print-target .note{background:#f2f2f2!important}
- body.printing-recipe .recipe-heading-with-logo{display:block!important;break-inside:avoid}
- body.printing-recipe .recipe.print-target article{isolation:isolate}
- /* Print-only watermark, repeated by the browser on each printed page. */
- body.printing-recipe .recipe-heading-logo{display:block!important;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:120mm;height:120mm;object-fit:contain;filter:grayscale(1);opacity:.085;z-index:-1;pointer-events:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ /* Logo einmalig neben der Rezeptüberschrift, ohne Wasserzeichen. */
+ body.printing-recipe .recipe-heading-with-logo{display:flex!important;align-items:center;justify-content:space-between;gap:6mm;break-inside:avoid}
+ body.printing-recipe .recipe-heading-with-logo h2{flex:1;min-width:0;margin-right:0}
+ body.printing-recipe .recipe-heading-logo{display:block!important;position:static;flex:0 0 20mm;width:20mm;height:20mm;object-fit:contain;opacity:1;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  /* No vertical page margin: suppress browser-generated date and URL. */
  body.printing-recipe{page:recipe-print}
  body.printing-recipe .recipe.print-target article{padding:15mm 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
