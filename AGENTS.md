@@ -11,14 +11,14 @@ Statische Homepage: index.html für Struktur und Einkaufslisten, style.css für 
 ## Design
 - Name exakt Fancy-Shit-Dinner, mit Bindestrichen.
 - Nunito als allgemeine Schrift, lokal aus fonts/ eingebunden (variable TTF-Dateien normal und kursiv, OFL.txt); keine externe Google-Fonts-Verbindung.
-- Titelbild titelbild.webp mit klassischem Gericht; verspielter Kontrast durch leicht gedrehte Überschrift mit pinkem Schatten (CSS playful-hero).
-- Überraschte Comic-Ziege mit großen Augen: favicon.png als Favicon und im Titelbildbereich.
+- Titelbild titelbild.webp mit klassischem Gericht; verspielter Kontrast durch leicht gedrehte Überschrift mit violettem Schatten (CSS playful-hero).
+- Freche violette Chefziege mit herausgestreckter Zunge, breiter Kochmütze ohne Hörner und reduzierter floraler Ornamentik: logo-chef.webp als Logo in Navigation, Titelbild und PDF, favicon-chef.png als Favicon.
 - Keine zusätzlichen Titelbildtexte und keine Einleitung „Was möchtest du kochen?“.
 - Ruhige weiße Startseite, Kategorieüberschriften erhalten; links Kategoriebild, rechts Rezeptlinks, mobil untereinander. Dezente wechselnde Akzentfarben.
 - Kategorien: Pasten & Soßen, Suppen, Teige, Salate & Beilagen, Pasta, Spätzle & Sugo, Vegetarisch oder Fleisch als Nebendarsteller, Indisch & Ostasiatisch, Hauptspeisen, Nachspeisen. Einkaufslisten separat.
 
 ## Inhalte und Fortsetzung
-Vorhandene Rezepte und Erfahrungswerte nicht ohne Auftrag umschreiben. Testrezepte ausdrücklich als solche kennzeichnen; unbestätigte Mengen nicht als erprobt darstellen. Neue Rezepte in passende bestehende Kategorie einfügen. Fehlende Fotos und Rezepte bei Bedarf ergänzen. Aktueller Code enthält bereits die pinke Überschrift und Ziege; die Darstellung im Browser wurde für diese Dokumentation nicht separat geprüft.
+Vorhandene Rezepte und Erfahrungswerte nicht ohne Auftrag umschreiben. Testrezepte ausdrücklich als solche kennzeichnen; unbestätigte Mengen nicht als erprobt darstellen. Neue Rezepte in passende bestehende Kategorie einfügen. Fehlende Fotos und Rezepte bei Bedarf ergänzen. Aktueller Code enthält die violette Chefziege und abgestimmte Akzentfarben.
 
 Bei Chatwechsel genügt als Einstieg die Nennung der Kochhomepage oder Fancy-Shit-Dinner. Diese Datei dient als kompakte Übergabe, nicht als Ersatz für den aktuellen Code.
 
@@ -36,7 +36,7 @@ Wenn ein Rezept auf eine andere vorhandene Rezeptur verweist, diese direkt mit e
 
 
 ## Rezept-PDFs (01.01.2027)
-- Separates Drucklayout in recipe-print.css und recipe-print.js, bestehende HTML-Rezepte bleiben unverändert. Rezepttitel in Fleur De Leah (lokale SIL-OFL-Schrift); übriger Text in Nunito. Feine florale Vektorornamente vor den Zutaten und vor der Zubereitung, kompaktes Foto und Ziegenlogo.
+- Separates Drucklayout in recipe-print.css und recipe-print.js, bestehende HTML-Rezepte bleiben unverändert. Rezepttitel in Fleur De Leah (lokale SIL-OFL-Schrift); übriger Text in Nunito. Rezepttitel und feine florale Vektorornamente im Logo-Violett #66145c, kompaktes Foto und violette Chefziege.
 - A4-Hochformat: automatische Auswahl einer passenden Schriftgröße, Zeilenabstände und bis zu drei Zutatenspalten; bei sehr langen Rezepten lesbarer mehrseitiger Druck ohne gekürzte Zutaten und Zubereitungsschritte. Paneer Badam Pasanda wurde vom Nutzer erfolgreich als einseitige A4-PDF gedruckt.
 
 - PDF-Druck ohne Entwicklungsnotizen, Versuchsauswertungen, Tipps und sonstige Anmerkungen; auf der Homepage weiterhin sichtbar. Zusatztexte in HTML mit `data-print="omit"` markieren, graue `.note`-Blöcke und ausdrücklich betitelte Anmerkungsabschnitte werden ebenfalls ausgefiltert. Wesentliche Rezeptdaten aus solchen Notizen können mit `data-print-summary` im PDF-Kopf erhalten bleiben.

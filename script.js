@@ -1,7 +1,7 @@
 (async function(){
 async function load(path){const r=await fetch(path, { cache: 'no-cache' });if(!r.ok)throw Error(path);return r.text()}
 const nav=document.createElement('nav');nav.className='site-nav';nav.setAttribute('aria-label','Rezeptnavigation');
-nav.innerHTML='<a class="nav-brand" href="#start"><img src="logo-hero.svg" alt="">Fancy-Shit-Dinner</a><button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menü öffnen">☰</button><div class="nav-items"><a href="#start">Startseite</a></div>';
+nav.innerHTML='<a class="nav-brand" href="#start"><img src="logo-chef.webp" alt="">Fancy-Shit-Dinner</a><button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menü öffnen">☰</button><div class="nav-items"><a href="#start">Startseite</a></div>';
 document.body.prepend(nav);
 const menu=nav.querySelector('.nav-items'),toggle=nav.querySelector('.nav-toggle');
 toggle.onclick=()=>{const open=nav.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open))};
@@ -23,7 +23,7 @@ try{const r=await fetch('rezepte/alt/manifest.json', { cache: 'no-cache' });if(r
   if(heading){
    let wrap=heading.closest('.recipe-heading-with-logo');
    if(!wrap){wrap=document.createElement('div');wrap.className='recipe-heading-with-logo';heading.before(wrap);wrap.append(heading)}
-   if(!wrap.querySelector('.recipe-heading-logo')){const logo=document.createElement('img');logo.src='logo.svg';logo.alt='Fancy-Shit-Dinner-Logo';logo.className='recipe-heading-logo';wrap.append(logo)}
+   if(!wrap.querySelector('.recipe-heading-logo')){const logo=document.createElement('img');logo.src='logo-chef.webp';logo.alt='Fancy-Shit-Dinner-Logo';logo.className='recipe-heading-logo';wrap.append(logo)}
   }
   let button=article.querySelector('.recipe-pdf-button');
   if(!button){button=document.createElement('button');button.type='button';button.className='recipe-pdf-button';button.textContent='Rezept als PDF drucken';article.prepend(button)}

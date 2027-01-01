@@ -7,6 +7,7 @@
   font-display: swap;
 }
 .recipe-print-sheet {
+  --brand-violet: #66145c;
   --type-size: 11pt; --leading: 1.27; --item-gap: 1pt; --para-gap: 4pt;
   --title-size: 33pt; --photo-width: 39mm; --photo-height: 28mm; --flourish-height: 8mm;
   position: absolute; left: -20000px; top: 0; width: 186mm;
@@ -21,12 +22,12 @@
 .recipe-print-sheet[data-density="4"] {--type-size:9pt;--leading:1.14;--item-gap:.25pt;--para-gap:1.5pt;--title-size:26pt;--photo-width:27mm;--photo-height:19mm;--flourish-height:5mm}
 .recipe-print-sheet .print-masthead {display:flex;align-items:center;gap:4mm;margin-bottom:2mm;break-inside:avoid}
 .recipe-print-sheet .print-title-box {min-width:0;flex:1}
-.recipe-print-sheet h1 {font-family:"Fleur De Leah",cursive;font-weight:400;font-size:var(--title-size);line-height:1.12;letter-spacing:0;margin:0;color:#33251e}
+.recipe-print-sheet h1 {font-family:"Fleur De Leah",cursive;font-weight:400;font-size:var(--title-size);line-height:1.12;letter-spacing:0;margin:0;color:var(--brand-violet)}
 .recipe-print-sheet .sub {font-size:.91em;margin:2mm 0 0;color:#615953}
 .recipe-print-sheet .print-masthead .recipe-photo {display:block;flex:0 0 auto;width:var(--photo-width);height:auto;max-height:var(--photo-height);object-fit:contain;object-position:center;border-radius:1mm;margin:0}
 .recipe-print-sheet .print-emblem {display:block;flex:0 0 12mm;width:12mm;height:12mm;object-fit:contain}
 .recipe-print-sheet .print-flourish {display:flex;align-items:center;justify-content:center;height:var(--flourish-height);margin:1mm 0;break-after:avoid}
-.recipe-print-sheet .print-flourish svg {height:100%;width:43mm;color:#765a46}
+.recipe-print-sheet .print-flourish svg {height:100%;width:43mm;color:var(--brand-violet)}
 .recipe-print-sheet .print-ingredients {column-count:1;column-gap:5mm;margin:0}
 .recipe-print-sheet[data-columns="2"] .print-ingredients {column-count:2}
 .recipe-print-sheet[data-columns="3"] .print-ingredients {column-count:3;column-gap:4mm}

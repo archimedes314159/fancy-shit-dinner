@@ -67,7 +67,7 @@
     if (photo) { photo.loading = 'eager'; masthead.append(photo); }
     const logo = document.createElement('img');
     logo.className = 'print-emblem';
-    logo.src = 'logo.svg'; logo.alt = 'Fancy-Shit-Dinner';
+    logo.src = 'logo-chef.webp'; logo.alt = 'Fancy-Shit-Dinner';
     masthead.append(logo);
     if (existing) { const wrap = existing.closest('.recipe-heading-with-logo'); (wrap || existing).remove(); }
     else {
