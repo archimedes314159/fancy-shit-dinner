@@ -28,10 +28,10 @@ try{const r=await fetch('rezepte/alt/manifest.json', { cache: 'no-cache' });if(r
   let button=article.querySelector('.recipe-pdf-button');
   if(!button){button=document.createElement('button');button.type='button';button.className='recipe-pdf-button';button.textContent='Rezept als PDF drucken';article.prepend(button)}
   button.removeAttribute('onclick');
-  button.addEventListener('click',function(){
-   recipe.open=true;document.body.classList.add('printing-recipe');recipe.classList.add('print-target');
-   const clean=()=>{document.body.classList.remove('printing-recipe');recipe.classList.remove('print-target');window.removeEventListener('afterprint',clean)};
-   window.addEventListener('afterprint',clean);window.print();
+  button.addEventListener('click',async function(){
+   button.disabled=true;
+   try { await window.printRecipe(recipe); }
+   finally { button.disabled=false; }
   });
  }
 })();

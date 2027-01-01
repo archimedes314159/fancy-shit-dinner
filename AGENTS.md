@@ -33,3 +33,8 @@ Die Homepage soll öffentlich per Direktlink erreichbar sein, aber nicht in Such
 
 ## Rezeptverweise
 Wenn ein Rezept auf eine andere vorhandene Rezeptur verweist, diese direkt mit einem stabilen Rezeptanker verlinken. Keine Zutaten oder Alternativen allein zum Zweck der Verlinkung hinzufügen.
+
+
+## Rezept-PDFs (01.01.2027)
+- Separates Drucklayout in recipe-print.css und recipe-print.js, bestehende HTML-Rezepte bleiben unverändert. Rezepttitel in Fleur De Leah (lokale SIL-OFL-Schrift); übriger Text in Nunito. Feine florale Vektorornamente vor den Zutaten und vor der Zubereitung, kompaktes Foto und Ziegenlogo.
+- A4-Hochformat: automatische Auswahl einer passenden Schriftgröße, Zeilenabstände und bis zu drei Zutatenspalten; bei sehr langen Rezepten lesbarer mehrseitiger Druck ohne gekürzte Inhalte. Browser-PDF-Prüfung steht noch aus.
