@@ -5,6 +5,28 @@
     (el.tagName === 'P' && cleanText(el).length < 100);
   const preparation = el => heading(el) && /^(?:Zubereitung|Vorbereitung|Herstellung)(?:\b|\s|:)/i.test(cleanText(el));
   const ingredients = el => heading(el) && /^Zutaten(?:\b|\s|:)/i.test(cleanText(el));
+  // Notes belong to the online recipe, not to the kitchen printout.
+  const noteLabel = /^(?:Hinweise?|Anmerkungen?|Notiz(?:en)?|Tipps?|Entwicklung|Erfahrungen?|Varianten|Quellen?)(?:\s*[:–—-]|\s*$|\s+vom\b)/i;
+  const noteSection = /^(?:Hinweise?|Anmerkungen?|Notiz(?:en)?|Tipps?|Entwicklung|Erfahrungen?|Varianten|Quellen?)\s*:?$/i;
+  function omitPrintNotes(article) {
+    // Keep explicitly marked essential metadata, e.g. the total cooking time.
+    const extra = [...article.querySelectorAll('[data-print-summary]')].map(el => el.dataset.printSummary.trim()).filter(Boolean);
+    article.querySelectorAll('.note, .tip, .print-omit, [data-print="omit"]').forEach(el => el.remove());
+    let skip = false;
+    for (const el of [...article.children]) {
+      const t = cleanText(el);
+      const isHeading = /^H[1-6]$/.test(el.tagName) ||
+        (el.tagName === 'P' && /^(?:Zutaten|Zubereitung|Vorbereitung|Herstellung|Servieren|Anrichten|Verwendung|Aufbewahrung|Haltbarkeit|Einfrieren)(?:\b|\s|:)/i.test(t) && t.length < 65);
+      if (isHeading) skip = false;
+      if ((el.tagName === 'P' || /^H[1-6]$/.test(el.tagName)) && noteSection.test(t)) {
+        skip = true;
+        el.remove();
+      } else if (skip || ((el.tagName === 'P' || /^H[1-6]$/.test(el.tagName)) && noteLabel.test(t))) {
+        el.remove();
+      }
+    }
+    return extra;
+  }
   function ornament() {
     const node = document.createElement('div');
     node.className = 'print-flourish';
@@ -22,6 +44,7 @@
   function makeSheet(recipe) {
     const article = recipe.querySelector('article').cloneNode(true);
     article.querySelectorAll('.recipe-pdf-button, .recipe-heading-logo, button').forEach(el => el.remove());
+    const extra = omitPrintNotes(article);
     const existing = article.querySelector('h2');
     const title = cleanText(existing) || cleanText(recipe.querySelector('summary')).replace(/\s*·?\s*(?:Testrezept|Rezept) öffnen\s*$/i, '');
     const sheet = document.createElement('div');
@@ -33,7 +56,11 @@
     const h = document.createElement('h1');
     h.textContent = title;
     titleBox.append(h);
-    const sub = article.querySelector('.sub');
+    let sub = article.querySelector('.sub');
+    if (extra.length) {
+      if (!sub) { sub = document.createElement('p'); sub.className = 'sub'; }
+      sub.append(document.createTextNode((cleanText(sub) ? ' · ' : '') + extra.join(' · ')));
+    }
     if (sub) titleBox.append(sub);
     masthead.append(titleBox);
     const photo = article.querySelector('.recipe-photo');

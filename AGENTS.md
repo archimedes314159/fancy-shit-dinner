@@ -37,4 +37,6 @@ Wenn ein Rezept auf eine andere vorhandene Rezeptur verweist, diese direkt mit e
 
 ## Rezept-PDFs (01.01.2027)
 - Separates Drucklayout in recipe-print.css und recipe-print.js, bestehende HTML-Rezepte bleiben unverändert. Rezepttitel in Fleur De Leah (lokale SIL-OFL-Schrift); übriger Text in Nunito. Feine florale Vektorornamente vor den Zutaten und vor der Zubereitung, kompaktes Foto und Ziegenlogo.
-- A4-Hochformat: automatische Auswahl einer passenden Schriftgröße, Zeilenabstände und bis zu drei Zutatenspalten; bei sehr langen Rezepten lesbarer mehrseitiger Druck ohne gekürzte Inhalte. Browser-PDF-Prüfung steht noch aus.
+- A4-Hochformat: automatische Auswahl einer passenden Schriftgröße, Zeilenabstände und bis zu drei Zutatenspalten; bei sehr langen Rezepten lesbarer mehrseitiger Druck ohne gekürzte Zutaten und Zubereitungsschritte. Paneer Badam Pasanda wurde vom Nutzer erfolgreich als einseitige A4-PDF gedruckt.
+
+- PDF-Druck ohne Entwicklungsnotizen, Versuchsauswertungen, Tipps und sonstige Anmerkungen; auf der Homepage weiterhin sichtbar. Zusatztexte in HTML mit `data-print="omit"` markieren, graue `.note`-Blöcke und ausdrücklich betitelte Anmerkungsabschnitte werden ebenfalls ausgefiltert. Wesentliche Rezeptdaten aus solchen Notizen können mit `data-print-summary` im PDF-Kopf erhalten bleiben.
